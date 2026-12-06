@@ -51,7 +51,8 @@ const OUTPUT_PATH = "/output/entry.txt";
 // Validate the entry before writing anything: UTF-8 text of 1 to 240
 // characters, not only white space. Anything else fails loudly instead
 // of shipping an invalid entry. (Character count, not byte count: the
-// entry uses em dashes, which are 3 bytes each in UTF-8.)
+// entry uses em dashes, which are 3 bytes each in UTF-8, so a
+// byte-length check here would wrongly reject a valid entry.)
 if (
   ENTRY.length < 1 ||
   ENTRY.length > 240 ||
